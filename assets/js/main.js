@@ -55,11 +55,11 @@ const PAGE_CONFIG = {
     metrics: [{ icon: 'search', title: 'Análisis', detail: 'Comprender necesidades y procesos' }, { icon: 'sitemap', title: 'Arquitectura', detail: 'Diseñar soluciones e integraciones' }, { icon: 'code', title: 'Implementación', detail: 'Desarrollo y puesta en producción' }]
   },
   contacto: {
-    title: 'Conversemos sobre su desafío tecnológico.',
-    eyebrow: 'Contacto · Consultoría y desarrollo de software',
-    description: 'Cuénteme qué necesita resolver o mejorar. Una primera conversación permite comprender el contexto y explorar alternativas de trabajo.',
+    title: 'Contacto profesional.',
+    eyebrow: 'Gustavo Cárdenas · Analista de Datos / BI | Desarrollo de software',
+    description: 'En búsqueda activa de oportunidades laborales en análisis de datos y BI, con un perfil complementario en desarrollo de software.',
     buttons: [],
-    metrics: [{ icon: 'message-circle', title: 'Conversación inicial', detail: 'Comprender su necesidad' }, { icon: 'search', title: 'Evaluación de alternativas', detail: 'Definir el camino adecuado' }, { icon: 'clipboard-check', title: 'Alcance claro', detail: 'Propuesta según requerimientos' }]
+    metrics: [{ icon: 'chart-dots', title: 'Analista de Datos / BI', detail: 'Prioridad laboral' }, { icon: 'code', title: 'Desarrollo de software', detail: 'Perfil complementario' }, { icon: 'map-pin', title: 'Los Andes, Chile', detail: 'Modalidad remota o híbrida' }]
   }
 };
 const CASE_HEADER_CONFIG = {

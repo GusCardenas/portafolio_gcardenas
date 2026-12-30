@@ -6,11 +6,25 @@
  */
 const PAGE_CONFIG = {
   inicio: {
-    title: 'Soluciones de software para problemas reales.',
-    eyebrow: 'Gustavo Cárdenas · Consultor tecnológico y desarrollador de software',
-    description: 'Consultoría y desarrollo de software para integrar sistemas, mejorar procesos y dar continuidad a las operaciones de su empresa.',
-    buttons: [{ text: 'Conversemos sobre su proyecto', href: 'contacto.html', style: 'primary' }, { text: 'Ver casos', href: 'proyectos.html', style: 'outline' }],
-    metrics: [{ icon: 'code', title: 'Más de 10 años', detail: 'Experiencia en software' }, { icon: 'building-factory', title: 'Experiencia sectorial', detail: 'Salud, energía y logística' }, { icon: 'layout-dashboard', title: 'Productos propios', detail: 'Soluciones en producción' }]
+    title: 'Analista de Datos / BI con enfoque de negocio.',
+    eyebrow: 'Gustavo Cárdenas · Analista de Datos / BI | Desarrollador de software',
+    description: 'Mi enfoque con los datos parte de las preguntas del negocio: identifico qué información puede responderlas y comunico hallazgos claros para apoyar decisiones.',
+    buttons: [{ text: 'Ver perfil de Analista de Datos / BI', href: 'analista-datos-bi.html', style: 'primary' }, { text: 'Ver perfil de desarrollo', href: 'desarrollo-software.html', style: 'outline' }],
+    metrics: [{ icon: 'chart-dots', title: 'Preguntas del negocio', detail: 'El punto de partida del análisis' }, { icon: 'database', title: 'Datos con contexto', detail: 'Fuentes, operación y procesos' }, { icon: 'presentation', title: 'Hallazgos claros', detail: 'Información para decidir' }]
+  },
+  analista: {
+    title: 'Analista de Datos / BI',
+    eyebrow: 'Perfil profesional · Análisis de datos',
+    description: 'Parto de las preguntas y necesidades del negocio, identifico qué información se requiere y analizo los datos disponibles para apoyar decisiones.',
+    buttons: [{ text: 'Ver experiencia en análisis', href: '#experiencia', style: 'primary' }, { text: 'Volver al inicio', href: 'index.html', style: 'outline' }],
+    metrics: [{ icon: 'chart-dots', title: 'Análisis de negocio', detail: 'Preguntas, contexto y decisiones' }, { icon: 'database', title: 'Datos y modelado', detail: 'SQL, fuentes e integración' }, { icon: 'chart-bar', title: 'BI y comunicación', detail: 'Power BI, DAX y Excel' }]
+  },
+  desarrollo: {
+    title: 'Desarrollador de software',
+    eyebrow: 'Perfil profesional complementario',
+    description: 'Experiencia construyendo sistemas empresariales, integrando aplicaciones y automatizando procesos, con trabajo técnico de punta a punta.',
+    buttons: [{ text: 'Ver experiencia técnica', href: '#experiencia', style: 'primary' }, { text: 'Volver al inicio', href: 'index.html', style: 'outline' }],
+    metrics: [{ icon: 'code', title: 'PHP y Laravel', detail: 'Aplicaciones, monolitos y APIs' }, { icon: 'arrows-exchange', title: 'Integración', detail: 'Servicios y fuentes de datos' }, { icon: 'database', title: 'SQL y diseño', detail: 'Datos y sistemas empresariales' }]
   },
   servicios: {
     title: 'Tecnología que responde a los desafíos de su empresa.',
@@ -82,9 +96,9 @@ const CASE_HEADER_CONFIG = {
 };
 const NAV_LINKS = [
   { key:'inicio', label:'Inicio', href:'index.html' },
-  { key:'servicios', label:'Servicios', href:'servicios.html' },
-  { key:'proyectos', label:'Proyectos', href:'proyectos.html' },
-  { key:'sobre', label:'Sobre mí', href:'sobre-mi.html' },
+  { key:'analista', label:'Analista de Datos / BI', href:'analista-datos-bi.html' },
+  { key:'desarrollo', label:'Desarrollo de software', href:'desarrollo-software.html' },
+  { key:'trayectoria', label:'Trayectoria', href:'index.html#trayectoria' },
   { key:'contacto', label:'Contacto', href:'contacto.html' }
 ];
 function headerHTML(page, caseKey = '') {
@@ -95,9 +109,9 @@ function headerHTML(page, caseKey = '') {
   const buttons = cfg.buttons.map(b => `<a class="btn btn-${b.style}" href="${b.href}">${b.text} <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>`).join('');
   const metrics = cfg.metrics.slice(0, 3).map(m => `<div class="hero-metric"><span class="hero-metric-icon" aria-hidden="true"><i class="ti ti-${m.icon}"></i></span><div><strong>${m.title}</strong><span>${m.detail}</span></div></div>`).join('');
   const heroClass = isCase ? 'hero--compact hero--case' : (page === 'inicio' ? '' : 'hero--compact');
-  return `<nav class="site-nav" aria-label="Navegación principal"><div class="container nav-inner"><a class="brand" href="index.html" aria-label="Gustavo Cárdenas, ir a inicio"><img src="assets/img/logo.png" alt="Gustavo Cárdenas — Consultoría tecnológica y software" width="250" height="68"></a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button><div class="nav-menu" id="nav-menu">${nav}</div></div></nav><header class="hero ${heroClass}"><div class="container hero-inner"><div class="hero-content"><p class="eyebrow">${cfg.eyebrow}</p><h1>${cfg.title}</h1><p class="hero-desc">${cfg.description}</p>${buttons ? `<div class="actions">${buttons}</div>` : ''}</div>${metrics ? `<div class="hero-metrics">${metrics}</div>` : ''}</div></header>`;
+  return `<nav class="site-nav" aria-label="Navegación principal"><div class="container nav-inner"><a class="brand" href="index.html" aria-label="Gustavo Cárdenas, ir a inicio"><img src="assets/img/logo.png" alt="Gustavo Cárdenas — Analista de Datos / BI y desarrollo de software" width="250" height="68"></a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button><div class="nav-menu" id="nav-menu">${nav}</div></div></nav><header class="hero ${heroClass}"><div class="container hero-inner"><div class="hero-content"><p class="eyebrow">${cfg.eyebrow}</p><h1>${cfg.title}</h1><p class="hero-desc">${cfg.description}</p>${buttons ? `<div class="actions">${buttons}</div>` : ''}</div>${metrics ? `<div class="hero-metrics">${metrics}</div>` : ''}</div></header>`;
 }
-function footerHTML(){const year=new Date().getFullYear();return `<footer class="site-footer"><div class="container"><div class="footer-grid"><div><h3>Gustavo Cárdenas</h3><p>Sistemas, integraciones y automatización para empresas.<br>Desde Chile.</p></div><div><h3>Explora</h3><div class="footer-links"><a href="servicios.html">Servicios</a><a href="proyectos.html">Proyectos</a><a href="sobre-mi.html">Sobre mí</a></div></div><div><h3>Conversemos</h3><div class="footer-links"><a href="contacto.html">Formulario de contacto</a><a href="privacidad.html">Privacidad</a><a href="mailto:hola@gcardenas.cl">hola@gcardenas.cl</a></div></div></div><div class="footer-bottom"><span>© ${year} Gustavo Cárdenas. Todos los derechos reservados.</span><span>Software a medida desde Chile.</span></div></div></footer>`}
+function footerHTML(){const year=new Date().getFullYear();return `<footer class="site-footer"><div class="container"><div class="footer-grid"><div><h3>Gustavo Cárdenas</h3><p>Analista de Datos / BI, con trayectoria complementaria en desarrollo de software empresarial.<br>Los Andes, Chile.</p></div><div><h3>Perfiles</h3><div class="footer-links"><a href="analista-datos-bi.html">Analista de Datos / BI</a><a href="desarrollo-software.html">Desarrollo de software</a><a href="index.html#trayectoria">Trayectoria</a></div></div><div><h3>Contacto</h3><div class="footer-links"><a href="contacto.html">Información de contacto</a><a href="https://www.linkedin.com/in/gustavo-cardenas-cl/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gustavo@gcardenas.cl">gustavo@gcardenas.cl</a><a href="privacidad.html">Privacidad</a></div></div></div><div class="footer-bottom"><span>© ${year} Gustavo Cárdenas. Todos los derechos reservados.</span><span>Currículum profesional · Desde Chile.</span></div></div></footer>`}
 function initNavigation(){const nav=document.querySelector('.site-nav');const toggle=document.querySelector('.nav-toggle');const menu=document.querySelector('.nav-menu');const onScroll=()=>nav.classList.toggle('is-sticky',window.scrollY>25);onScroll();addEventListener('scroll',onScroll,{passive:true});toggle?.addEventListener('click',()=>{const open=menu.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');toggle.innerHTML=open?'<i class="ti ti-x" aria-hidden="true"></i>':'<i class="ti ti-menu-2" aria-hidden="true"></i>'});menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}))}
 function initContactForm() {
   const form = document.querySelector('#contact-form');
